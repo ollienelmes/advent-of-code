@@ -1,3 +1,4 @@
+from pathlib import Path
 import timeit
 import re
 
@@ -63,7 +64,9 @@ def new_crate_vector(lines):
 
 if __name__ == "__main__":
     start_time = timeit.default_timer()
-    with open(r'/Users/godfreynelmes/Documents/GitHub/advent-of-code/2022/day5/input5.txt', 'r') as f:
+    script_dir = Path(__file__).resolve().parent
+    file_path = script_dir / 'input5.txt'
+    with open(file_path, 'r') as f:
         text = f.read()
     lines = input_cleaner(text)
     print(f'Challenge 1 Answer: {crate_vector(lines)}')

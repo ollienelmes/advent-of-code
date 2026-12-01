@@ -1,4 +1,5 @@
 import timeit
+from zipfile import Path
 
 def input_cleaner(text):
     lines = text.split('\n')
@@ -22,7 +23,9 @@ def calorie_counter(lines):
 
 if __name__ == "__main__":
     start_time = timeit.default_timer()
-    with open(r'/Users/godfreynelmes/Documents/GitHub/advent-of-code/2022/day1/input1.txt', 'r') as f:
+    script_dir = Path(__file__).resolve().parent
+    file_path = script_dir / 'input1.txt'
+    with open(file_path, 'r') as f:
         text = f.read()
     lines = input_cleaner(text)
     print(f'Challenge 1 Answer: {calorie_counter(lines)[0]}')

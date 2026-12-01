@@ -1,4 +1,5 @@
 import timeit
+from zipfile import Path
 
 def input_cleaner(text):
     lines = text.split('\n')
@@ -86,7 +87,9 @@ def tree_counter(grid):
 
 if __name__ == "__main__":
     start_time = timeit.default_timer()
-    with open(r'/Users/godfreynelmes/Documents/GitHub/advent-of-code/2022/day8/input8.txt', 'r') as f:
+    script_dir = Path(__file__).resolve().parent
+    file_path = script_dir / 'input8.txt'
+    with open(file_path, 'r') as f:
         text = f.read()
     grid = input_cleaner(text)
     print(f'Challenge 1 Answer: {tree_counter(grid)[0]}')
