@@ -1,6 +1,7 @@
 import timeit
 from pathlib import Path
 from itertools import permutations
+from collections import Counter
 
 def input_cleaner(text):
     lines = list(text)
@@ -17,23 +18,17 @@ def distance_counter(lines):
         else:
             target_index = rainbow.index(target_letter)
             current_index = rainbow.index(current_position)
+        
+            diff = 0
+            while current_index != target_index:
+                if current_index < 5:
+                    current_index += 1
+                    diff +=1
+                elif current_index == 5:
+                    current_index = 0
+                    diff +=1
 
-            #print(f"current_index: {current_index}:{current_position} // target_index: {target_index}:{target_letter}")
-            
-            if target_index > current_index:
-                distance_count += (target_index - current_index)
-            elif current_index > target_index:
-                diff = 0
-                while current_index != target_index:
-                    if current_index < 5:
-                        current_index += 1
-                        diff +=1
-                    elif current_index == 5:
-                        current_index = 0
-                        diff +=1
-
-                distance_count += diff
-
+            distance_count += diff
 
             current_position = target_letter
             
@@ -43,21 +38,13 @@ def max_distance(lines):
     rainbow = "roygbv"
     perms = ["".join(p) for p in permutations(rainbow)]
 
-    combo_dict = {}
-
-    for perm in perms:
-        combo_dict[perm] = distance_counter(perm)
+    combo_dict = {perm: distance_counter(perm) for perm in perms}
 
     max_arrangement, max_val = max(combo_dict.items(), key=lambda item: item[1])
 
     #print(f"Arrangement with Highest Distance: {max_arrangement}")
 
-    letter_count = {}
-    for letter in lines:
-        if letter not in letter_count:
-            letter_count[letter] = 1
-        else:
-            letter_count[letter] += 1
+    letter_count = Counter(lines)
 
     new_instructions = ""
     for letter in max_arrangement:
