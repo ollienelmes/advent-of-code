@@ -17,7 +17,9 @@ def distance_counter(lines):
         else:
             target_index = rainbow.index(target_letter)
             current_index = rainbow.index(current_position)
-            print(f"current_index: {current_index}:{current_position} // target_index: {target_index}:{target_letter}")
+
+            #print(f"current_index: {current_index}:{current_position} // target_index: {target_index}:{target_letter}")
+            
             if target_index > current_index:
                 distance_count += (target_index - current_index)
             elif current_index > target_index:
@@ -34,7 +36,6 @@ def distance_counter(lines):
 
 
             current_position = target_letter
-            print(distance_count)
             
     return distance_count
 
@@ -49,7 +50,7 @@ def max_distance(lines):
 
     max_arrangement, max_val = max(combo_dict.items(), key=lambda item: item[1])
 
-    print(f"Arrangement with Highest Distance: {max_arrangement}")
+    #print(f"Arrangement with Highest Distance: {max_arrangement}")
 
     letter_count = {}
     for letter in lines:
